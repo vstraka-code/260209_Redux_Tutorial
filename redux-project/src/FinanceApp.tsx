@@ -1,12 +1,8 @@
 import './Finance.css'
-import { useState } from 'react';
 import FinanceForm from './components/FinanceForm';
+import Statistic from './components/Statistic';
 
-
-const FinanceApp = () => {
-    const [expensesCount, setExpensesCount] = useState<number>(0);
-    const [total, setTotal] = useState<number>(0);
-    
+const FinanceApp = () => {  
     return (
     <div className="financeBox">
       <div className='title'>
@@ -15,7 +11,7 @@ const FinanceApp = () => {
         </nav>
         <h2>Finance Tracker</h2>
       </div>
-      <p>Expenses: {expensesCount} <br /> Total: {total}</p>
+      <Statistic/>
       <FinanceForm/>
     </div>
     );

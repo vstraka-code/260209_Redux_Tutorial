@@ -1,13 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
 import counterReducer from "./counter/counterSlice";
-import formDataReducer from "./counter/formDataSlice";
-import financeDataReducer from "./counter/financeFormSlice"
+import formDataReducer from "./form/formDataSlice";
+/*import financeDataReducer from "./counter/financeFormSlice" */
+import expensesDataReducer from "./finance/financeExpenseListSlice";
 
 export const store = configureStore({
     reducer: {
         counter: counterReducer,
         formData: formDataReducer,
-        financeFormData: financeDataReducer,
+        ///financeFormData: financeDataReducer,
+        expensesData: expensesDataReducer,
     }
 });
 

@@ -1,6 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import type { AppDispatch, RootState } from "../state/store";
-import { formUpdate } from "../state/counter/formDataSlice";
+import { formUpdate } from "../state/form/formDataSlice";
 import { useState } from "react";
 
 const Form = () => {
