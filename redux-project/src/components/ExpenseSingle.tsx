@@ -1,6 +1,6 @@
 import '../Finance.css'
 import React, { useState } from 'react'
-import { removeExpense, editExpense } from "../state/finance/financeExpenseListSlice";
+import { deleteExpend, updateExpend } from "../state/finance/financeExpenseListSlice";
 import { useAppDispatch } from "../state/hooks";
 
 const ExpenseSingle: React.FC<Expense> = (expense) => {
@@ -17,13 +17,13 @@ const ExpenseSingle: React.FC<Expense> = (expense) => {
 
     const handleRemove = (e: React.FormEvent) => {
         e.preventDefault();
-        dispatch(removeExpense(expense.id));
+        dispatch(deleteExpend(expense.id));
     }
 
     const handleEdit = (e: React.FormEvent) => {
         e.preventDefault();
         setEditMode(false);
-        dispatch(editExpense(localForm));
+        dispatch(updateExpend(localForm));
     }
 
     const [year, month, day] = expense.date.split("-");

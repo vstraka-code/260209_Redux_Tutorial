@@ -1,18 +1,26 @@
 /* import type { AppDispatch , RootState } from "../state/store"; */
 /* import { formUpdate } from "../state/counter/financeFormSlice"; */
-import { addExpense } from "../state/finance/financeExpenseListSlice";
+import { createExpend } from "../state/finance/financeExpenseListSlice";
 import { useState } from "react";
 import ExpenseList from "./ExpensesList";
 import { useAppDispatch, useAppSelector } from "../state/hooks";
+import { fetchExpends, fetchExpendsById } from "../state/finance/financeExpenseListSlice";
 
 const FinanceForm = () => {
 
     const today = new Date().toISOString().split('T')[0];
 
-    const expenseList = useAppSelector((state) => state.expensesData.data);
+    const state = useAppSelector((state) => state.expensesData);
     const dispatch = useAppDispatch();
+    //const apiList = useAppSelector((state) => state.expensesData);
 
     const [localForm, setLocalForm] = useState<Expense>({ id: "", description: "", amount: 0, date: today, note:"", category: "Other" });
+    const [localId, setLocalId] = useState<string>("0");
+
+    const handleIdChange = (e : React.ChangeEvent<HTMLInputElement>) => {
+        e.preventDefault();
+        setLocalId(e.target.value);
+    }
 
     const handleChange = (e : React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setLocalForm({
@@ -32,7 +40,7 @@ const FinanceForm = () => {
         };
 
         //dispatch(formUpdate(localForm));
-        dispatch(addExpense(newExpense));
+        dispatch(createExpend(newExpense));
         setLocalForm({ id: "", description: "", amount: 0, date: today, note:"", category: "Other" });
     }
 
@@ -55,11 +63,52 @@ const FinanceForm = () => {
                 <textarea name="note" placeholder="Note (optional)" value={localForm.note} onChange={handleChange}></textarea>
 
                 <button type="submit" onClick={handleSubmit}>Add Expense</button>
+
+                {
+                    state.isErrorCreate && (
+                        <p className="error">{state.error}</p>
+                )}
+
             </form>
         </div>
 
         <div>
-            <ExpenseList expenses={expenseList} />
+            <ExpenseList expenses={state.data} />
+        </div>
+
+        <div>
+            <h2>API Calls Fetch and Fetch By ID</h2>
+
+            <button onClick={(e) => {
+                e.preventDefault();
+                dispatch(fetchExpends())}
+            }>Fetch All</button>
+            {
+                state.isLoading ? (
+                    <p>Loading...</p>
+                ) : (
+                    state.apiData.map((e) => (<li>Name: {e.description} <br /> ID: {e.id}</li>))
+                )
+            }
+
+            <form>
+                <input type="string" min="1" max="40" name="fetchId" placeholder="ID" value={localId} onChange={handleIdChange} required></input>
+                <button onClick={(e) => {
+                    e.preventDefault();
+                    dispatch(fetchExpendsById(localId))}
+                }>Fetch By Id</button>
+            </form>
+            {
+                state.isLoadingSingle ? (
+                    <p>Loading...</p>
+                ) : (
+                    state.isFound ? (
+                        <p>{state.singleData?.description} <br /> ID: {state.singleData?.id}</p>
+                    ) : (
+                        <p>Nothing Found</p>
+                    )
+                )
+            }
         </div>
     </div>);
 };

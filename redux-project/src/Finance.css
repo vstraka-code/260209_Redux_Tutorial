@@ -121,3 +121,13 @@ h2 {
 input, textarea, select {
     margin-bottom: 0.3vw;
 }
+
+.error {
+    background-color: red;
+    padding: 1vw;
+    border-radius: 20px;
+}
+
+li {
+    margin-bottom: 1vw;
+}
