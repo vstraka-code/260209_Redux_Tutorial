@@ -13,7 +13,7 @@ const initialState: FinanceFormDataState = {
         amount: 0,
         date: "",
         note: "",
-        removed: false,
+        category: "Other",
     },
 };
 
