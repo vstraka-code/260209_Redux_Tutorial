@@ -5,12 +5,14 @@ import { useState } from "react";
 import ExpenseList from "./ExpensesList";
 import { useAppDispatch, useAppSelector } from "../state/hooks";
 import { fetchExpends, fetchExpendsById } from "../state/finance/financeExpenseListSlice";
+import { canEditDeleteAdd, canFetch } from "../constants/permissions";
 
 const FinanceForm = () => {
 
     const today = new Date().toISOString().split('T')[0];
 
     const state = useAppSelector((state) => state.expensesData);
+    const { user } = useAppSelector((state) => state.authData);
     const dispatch = useAppDispatch();
     //const apiList = useAppSelector((state) => state.expensesData);
 
@@ -62,7 +64,7 @@ const FinanceForm = () => {
 
                 <textarea name="note" placeholder="Note (optional)" value={localForm.note} onChange={handleChange}></textarea>
 
-                <button type="submit" onClick={handleSubmit}>Add Expense</button>
+                {canEditDeleteAdd(user?.role) && <button type="submit" onClick={handleSubmit}>Add Expense</button>}
 
                 {
                     state.isErrorCreate && (
@@ -72,17 +74,17 @@ const FinanceForm = () => {
             </form>
         </div>
 
-        <div>
+        {canEditDeleteAdd(user?.role) && <div>
             <ExpenseList expenses={state.data} />
-        </div>
+        </div> }
 
         <div>
             <h2>API Calls Fetch and Fetch By ID</h2>
 
-            <button onClick={(e) => {
+            {canFetch(user?.role) && <button onClick={(e) => {
                 e.preventDefault();
                 dispatch(fetchExpends())}
-            }>Fetch All</button>
+            }>Fetch All</button> }
             {
                 state.isLoading ? (
                     <p>Loading...</p>
@@ -93,10 +95,10 @@ const FinanceForm = () => {
 
             <form>
                 <input type="string" min="1" max="40" name="fetchId" placeholder="ID" value={localId} onChange={handleIdChange} required></input>
-                <button onClick={(e) => {
+                {canFetch(user?.role) && <button onClick={(e) => {
                     e.preventDefault();
                     dispatch(fetchExpendsById(localId))}
-                }>Fetch By Id</button>
+                }>Fetch By Id</button> }
             </form>
             {
                 state.isLoadingSingle ? (

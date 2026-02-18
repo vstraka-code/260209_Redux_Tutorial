@@ -3,6 +3,7 @@ import counterReducer from "./counter/counterSlice";
 import formDataReducer from "./form/formDataSlice";
 /*import financeDataReducer from "./counter/financeFormSlice" */
 import expensesDataReducer from "./finance/financeExpenseListSlice";
+import authDataReducer from "./authentification/authentificationSlice"
 
 export const store = configureStore({
     reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
         formData: formDataReducer,
         ///financeFormData: financeDataReducer,
         expensesData: expensesDataReducer,
+        authData: authDataReducer,
     }
 });
 
